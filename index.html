@@ -10,132 +10,173 @@
   <style>
     :root {
       --bg: #050507;
-      --panel: rgba(16, 10, 28, 0.78);
+      --panel: rgba(18, 10, 30, 0.78);
       --pink: #ff2e93;
       --violet: #9d4edd;
       --gold: #ffd180;
       --text: #fff7fc;
-      --muted: #cbb4d8;
-      --border: rgba(255, 110, 190, 0.28);
+      --muted: #d1bce0;
+      --border: rgba(255, 118, 196, 0.32);
     }
     body.unlocked {
-      --bg: #11030a;
-      --panel: rgba(28, 8, 22, 0.82);
+      --bg: #120209;
+      --panel: rgba(34, 7, 22, 0.82);
       --pink: #ff1e56;
       --violet: #c9184a;
       --gold: #ffd479;
-      --border: rgba(255, 77, 136, 0.38);
+      --border: rgba(255, 86, 140, 0.44);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       min-height: 100%; background: var(--bg); color: var(--text);
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      overflow-x: hidden; transition: background 1s ease;
+      overflow-x: hidden; transition: background 1.1s ease;
     }
+
+    /* Ambient Nebula + Parallax Canvas */
     .nebula {
-      position: fixed; inset: -15%; z-index: 0; pointer-events: none; filter: blur(90px);
+      position: fixed; inset: -20%; z-index: 0; pointer-events: none; filter: blur(95px);
       background:
-        radial-gradient(circle at 22% 24%, rgba(157, 78, 221, 0.42), transparent 45%),
-        radial-gradient(circle at 80% 30%, rgba(255, 46, 147, 0.34), transparent 46%),
-        radial-gradient(circle at 50% 90%, rgba(255, 209, 128, 0.16), transparent 50%);
+        radial-gradient(circle at 20% 25%, rgba(157, 78, 221, 0.48), transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(255, 46, 147, 0.38), transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(255, 209, 128, 0.2), transparent 52%);
+      animation: nebulaFloat 16s ease-in-out infinite alternate;
+    }
+    body.unlocked .nebula {
+      background:
+        radial-gradient(circle at 18% 25%, rgba(255, 30, 86, 0.52), transparent 46%),
+        radial-gradient(circle at 82% 30%, rgba(255, 212, 121, 0.28), transparent 48%),
+        radial-gradient(circle at 50% 92%, rgba(185, 11, 56, 0.56), transparent 54%);
+    }
+    @keyframes nebulaFloat {
+      0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+      100% { transform: translate3d(3%, 2.5%, 0) scale(1.08); }
     }
     #fxCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
 
+    /* Bottom-Up Red Heart Surge */
     .heart-surge {
-      position: fixed; inset: 0; z-index: 50; pointer-events: none;
-      transform: translateY(105%); opacity: 0;
-      background: radial-gradient(circle at 50% 100%, rgba(255, 20, 72, 0.96), rgba(140, 8, 44, 0.94) 55%, rgba(20, 3, 10, 0.98));
-      transition: transform 1s cubic-bezier(.16,1,.3,1), opacity 0.5s ease;
+      position: fixed; inset: 0; z-index: 55; pointer-events: none;
+      transform: translateY(110%); opacity: 0;
+      background: radial-gradient(circle at 50% 100%, rgba(255, 20, 72, 0.98), rgba(145, 7, 42, 0.95) 55%, rgba(18, 2, 9, 0.99));
+      transition: transform 1.05s cubic-bezier(.16,1,.3,1), opacity 0.55s ease;
     }
-    .heart-surge.active { transform: translateY(-115%); opacity: 1; }
+    .heart-surge.active { transform: translateY(-120%); opacity: 1; }
 
-    /* Phase 1 Sad Gate */
+    /* Phase 1: Sad Black Gate */
     .gate {
       position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 20px;
-      background: radial-gradient(circle at center, rgba(16,17,22,0.9), rgba(3,3,5,0.98));
-      transition: opacity 0.75s ease, visibility 0.75s ease;
+      background: radial-gradient(circle at center, rgba(16,17,22,0.9), rgba(3,3,5,0.985));
+      transition: opacity 0.8s ease, visibility 0.8s ease;
     }
     .gate.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .gate-card {
-      position: relative; width: 100%; max-width: 540px; min-height: 370px; border-radius: 28px; padding: 36px 24px;
-      text-align: center; background: rgba(9, 9, 13, 0.92); border: 1px solid rgba(150, 158, 180, 0.25);
+      position: relative; width: 100%; max-width: 550px; min-height: 380px; border-radius: 30px; padding: 38px 26px;
+      text-align: center; background: rgba(9, 9, 13, 0.93); border: 1px solid rgba(155, 165, 190, 0.25);
+      box-shadow: 0 30px 90px rgba(0,0,0,0.88);
       display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
     }
-    .gate-q { font-family: 'Great Vibes', cursive; font-size: clamp(46px, 9vw, 72px); color: #cfd6e6; line-height: 1.05; }
-    .gate-sub { color: #83899c; font-size: 14px; margin-top: 8px; }
-    .gate-arena { position: relative; width: 100%; height: 145px; margin-top: 20px; display: flex; gap: 16px; align-items: center; justify-content: center; }
+    .gate-q {
+      font-family: 'Great Vibes', cursive; font-size: clamp(50px, 9.5vw, 76px); color: #d5dce9; line-height: 1.05;
+      animation: sadFloat 3.4s ease-in-out infinite;
+    }
+    @keyframes sadFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .gate-sub { color: #848b9f; font-size: 14px; margin-top: 8px; }
+    .gate-arena { position: relative; width: 100%; height: 155px; margin-top: 18px; display: flex; gap: 18px; align-items: center; justify-content: center; }
 
     button {
-      cursor: pointer; border-radius: 999px; padding: 9px 18px; font-size: 13px; font-weight: 600;
-      color: var(--text); border: 1px solid var(--border); background: rgba(255,255,255,0.06);
-      transition: all 0.22s ease; user-select: none;
+      cursor: pointer; border-radius: 999px; padding: 10px 20px; font-size: 13px; font-weight: 700;
+      color: var(--text); border: 1px solid var(--border); background: rgba(255,255,255,0.07);
+      transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease; user-select: none;
     }
-    button:hover:not(.no-dodge):not(:disabled) { transform: translateY(-2px); border-color: var(--gold); }
+    button:hover:not(.no-dodge):not(:disabled) { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 0 18px rgba(255, 212, 121, 0.35); }
     button:disabled { opacity: 0.35; cursor: not-allowed; }
-    button.primary { background: linear-gradient(135deg, var(--pink), var(--violet)); border: none; box-shadow: 0 6px 24px rgba(255, 46, 147, 0.42); }
-    .no-dodge { position: relative; z-index: 10; background: rgba(30,31,38,0.92); color: #9096a8; animation: jitter 0.5s ease-in-out infinite alternate; }
-    @keyframes jitter { 0% { transform: rotate(-2deg); } 100% { transform: rotate(2deg); } }
+    button.primary {
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      border: 1px solid rgba(255, 212, 121, 0.45);
+      box-shadow: 0 8px 28px rgba(255, 46, 147, 0.45);
+    }
+    .no-dodge {
+      position: relative; z-index: 10; background: rgba(28, 29, 36, 0.94); color: #959bb0;
+      animation: noShake 0.42s ease-in-out infinite alternate;
+    }
+    @keyframes noShake { 0% { transform: rotate(-3deg) scale(1); } 100% { transform: rotate(3deg) scale(0.96); } }
 
-    .app { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 16px 16px 64px; opacity: 0; transition: opacity 0.8s ease 0.3s; }
+    .app { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 16px 16px 76px; opacity: 0; transition: opacity 0.85s ease 0.35s; }
     body.unlocked .app { opacity: 1; }
 
     header {
+      position: sticky; top: 12px; z-index: 25;
       display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
-      padding: 10px 18px; border-radius: 999px; background: rgba(18, 10, 30, 0.76);
-      border: 1px solid var(--border); backdrop-filter: blur(16px); margin-bottom: 22px;
+      padding: 10px 20px; border-radius: 999px; background: rgba(18, 9, 29, 0.78);
+      border: 1px solid var(--border); backdrop-filter: blur(18px); margin-bottom: 24px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.45);
     }
-    .brand-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 700; }
-    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 10px var(--pink); }
+    .brand-pill { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; letter-spacing: 1.8px; text-transform: uppercase; font-weight: 700; }
+    .dot-live { width: 9px; height: 9px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 14px var(--pink); animation: pulseDot 1.6s infinite; }
+    @keyframes pulseDot { 0%,100% { transform: scale(1); } 50% { transform: scale(1.35); } }
 
     .page { display: none; }
-    .page.active { display: block; animation: fadeUp 0.45s ease; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .page.active { display: block; animation: cinemaEnter 0.6s cubic-bezier(.16,1,.3,1); }
+    @keyframes cinemaEnter {
+      from { opacity: 0; transform: translateY(24px) scale(0.985); filter: blur(6px); }
+      to { opacity: 1; transform: none; filter: blur(0); }
+    }
 
     .section-head { text-align: center; margin-bottom: 18px; }
-    .kicker { font-size: 11px; letter-spacing: 2.8px; text-transform: uppercase; color: #ff80c0; margin-bottom: 6px; }
+    .kicker { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #ff8bc5; margin-bottom: 6px; }
     .script-title {
-      font-family: 'Great Vibes', cursive; font-size: clamp(44px, 7vw, 68px); font-weight: 400;
-      background: linear-gradient(90deg, #ff70b8, var(--gold), #ff70b8);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1;
+      font-family: 'Great Vibes', cursive; font-size: clamp(46px, 7.5vw, 72px); font-weight: 400;
+      background: linear-gradient(90deg, #ff70b8, var(--gold), #ff85c8, var(--gold));
+      background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1.1; animation: titleShine 6s linear infinite;
     }
+    @keyframes titleShine { to { background-position: 200% center; } }
     .sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
 
     .glass-card {
-      border-radius: 26px; padding: 26px 22px; background: var(--panel);
-      border: 1px solid var(--border); backdrop-filter: blur(18px);
-      box-shadow: 0 22px 60px rgba(0,0,0,0.55);
+      position: relative; overflow: hidden; border-radius: 28px; padding: 32px 24px;
+      background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(20px);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.6), 0 0 40px rgba(255, 30, 86, 0.16);
     }
+    .glass-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.08) 50%, transparent 65%);
+      transform: translateX(-140%); animation: cardSweep 5.5s ease-in-out infinite;
+    }
+    @keyframes cardSweep { 100% { transform: translateX(140%); } }
 
-    /* Page 3 Mood Filter + Real 3D Coverflow */
+    /* Page 3: Mood Filters + 3D Coverflow */
     .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 18px; }
-    .filter-btn.active { background: linear-gradient(135deg, var(--pink), var(--violet)); border-color: transparent; }
+    .filter-btn.active { background: linear-gradient(135deg, var(--pink), var(--violet)); border-color: var(--gold); }
 
     .coverflow-stage {
-      position: relative; height: 420px; border-radius: 24px;
-      background: radial-gradient(circle at center, rgba(255,46,147,0.14), rgba(10,5,20,0.92));
-      border: 1px solid rgba(255,120,195,0.2); overflow: hidden;
-      display: flex; align-items: center; justify-content: center; perspective: 1200px;
+      position: relative; height: 430px; border-radius: 26px;
+      background: radial-gradient(circle at center, rgba(255,46,147,0.18), rgba(9,4,18,0.95));
+      border: 1px solid rgba(255,130,200,0.28); overflow: hidden;
+      display: flex; align-items: center; justify-content: center; perspective: 1300px;
+      box-shadow: inset 0 0 80px rgba(0,0,0,0.65);
     }
     .cf-card {
-      position: absolute; width: 250px; height: 340px; border-radius: 22px; overflow: hidden;
-      border: 1px solid rgba(255,160,215,0.45); background: #190d2b;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-      transition: all 0.45s cubic-bezier(.2,.85,.25,1); cursor: pointer;
+      position: absolute; width: 255px; height: 348px; border-radius: 24px; overflow: hidden;
+      border: 1px solid rgba(255,212,121,0.52); background: #190c2b;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.78), 0 0 28px rgba(255, 46, 147, 0.25);
+      transition: transform 0.5s cubic-bezier(.2,.85,.25,1), opacity 0.45s ease, box-shadow 0.4s ease;
+      cursor: pointer;
     }
+    .cf-card.center { box-shadow: 0 28px 75px rgba(255, 30, 86, 0.55), 0 0 38px rgba(255, 212, 121, 0.35); }
     .cf-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .cf-meta {
-      position: absolute; inset: auto 0 0; padding: 14px;
-      background: linear-gradient(transparent, rgba(9,4,18,0.95));
-    }
-    .cf-badge { display: inline-block; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: rgba(255,46,147,0.35); color: #ffd6ec; margin-bottom: 4px; }
-    .cf-title { font-family: 'Great Vibes', cursive; font-size: 28px; color: #fff; line-height: 1; }
-    .cf-controls { display: flex; justify-content: center; gap: 12px; margin-top: 14px; }
+    .cf-meta { position: absolute; inset: auto 0 0; padding: 16px; background: linear-gradient(transparent, rgba(8,3,16,0.96)); }
+    .cf-badge { display: inline-block; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: rgba(255,30,86,0.42); color: #ffe3f1; margin-bottom: 4px; }
+    .cf-title { font-family: 'Great Vibes', cursive; font-size: 30px; color: #fff; line-height: 1; }
+    .cf-controls { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
 
-    /* Page 4 Constellation Canvas + Interactive Nodes */
+    /* Page 4: Animated SVG Constellation */
     .constellation-box {
-      position: relative; width: 100%; height: 430px; border-radius: 24px;
-      background: radial-gradient(circle at center, rgba(114, 34, 158, 0.2), rgba(7, 4, 15, 0.96));
-      border: 1px solid rgba(255,120,195,0.22); overflow: hidden;
+      position: relative; width: 100%; height: 440px; border-radius: 26px;
+      background: radial-gradient(circle at center, rgba(135, 36, 178, 0.22), rgba(7, 3, 15, 0.97));
+      border: 1px solid rgba(255,130,200,0.28); overflow: hidden;
+      box-shadow: inset 0 0 90px rgba(0,0,0,0.7);
     }
     .constellation-box svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .star-node {
@@ -144,39 +185,41 @@
       background: none; border: none; padding: 0; cursor: pointer;
     }
     .star-orb {
-      width: 34px; height: 34px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff5d6, #ff9e6d 55%, #ff2e93 100%);
-      box-shadow: 0 0 22px rgba(255, 166, 128, 0.95), 0 0 46px rgba(255, 46, 147, 0.65);
-      transition: transform 0.25s ease;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff8dc, #ff9d6c 55%, #ff1e56 100%);
+      box-shadow: 0 0 22px rgba(255, 170, 125, 0.95), 0 0 50px rgba(255, 30, 86, 0.72);
+      animation: starPulse 2.4s ease-in-out infinite;
     }
-    .star-node:hover .star-orb, .star-node.active .star-orb { transform: scale(1.24); }
-    .star-label { font-size: 12px; font-weight: 700; color: #f6e7ff; text-shadow: 0 2px 8px #000; }
+    @keyframes starPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.16); } }
+    .star-node.active .star-orb { transform: scale(1.32); box-shadow: 0 0 32px #ffd479, 0 0 68px #ff1e56; }
+    .star-label { font-size: 12px; font-weight: 700; color: #fff0fa; text-shadow: 0 2px 10px #000; }
 
     .memory-drawer {
-      margin-top: 16px; border-radius: 20px; padding: 16px;
-      background: rgba(16, 8, 28, 0.9); border: 1px solid var(--border);
-      display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center;
+      margin-top: 16px; border-radius: 22px; padding: 18px;
+      background: rgba(20, 8, 34, 0.92); border: 1px solid var(--border);
+      display: grid; grid-template-columns: 124px 1fr; gap: 18px; align-items: center;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.5);
     }
-    .memory-drawer img { width: 110px; height: 110px; border-radius: 14px; object-fit: cover; border: 1px solid var(--gold); }
+    .memory-drawer img { width: 124px; height: 124px; border-radius: 16px; object-fit: cover; border: 1.5px solid var(--gold); box-shadow: 0 0 24px rgba(255, 212, 121, 0.35); }
 
-    /* Bottom Dock Nav */
+    /* Bottom Dock */
     .dock {
-      margin: 22px auto 0; max-width: 520px; padding: 10px 16px; border-radius: 999px;
-      background: rgba(18, 10, 30, 0.85); border: 1px solid var(--border);
+      margin: 24px auto 0; max-width: 540px; padding: 10px 18px; border-radius: 999px;
+      background: rgba(18, 9, 29, 0.88); border: 1px solid var(--border); backdrop-filter: blur(16px);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .dock-dots { display: flex; gap: 7px; align-items: center; }
-    .dock-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25); border: none; padding: 0; }
-    .dock-dot.active { width: 26px; border-radius: 999px; background: linear-gradient(90deg, var(--pink), var(--gold)); }
+    .dock-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.24); border: none; padding: 0; }
+    .dock-dot.active { width: 28px; border-radius: 999px; background: linear-gradient(90deg, var(--pink), var(--gold)); box-shadow: 0 0 12px var(--pink); }
 
-    .counter { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 18px; }
-    .stat { border-radius: 18px; padding: 16px; text-align: center; background: rgba(255,255,255,0.04); border: 1px solid var(--border); }
-    .stat strong { display: block; font-size: 28px; color: var(--gold); }
+    .counter { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 20px; }
+    .stat { border-radius: 20px; padding: 18px; text-align: center; background: rgba(255,30,86,0.1); border: 1px solid rgba(255,212,121,0.32); }
+    .stat strong { display: block; font-size: 30px; color: var(--gold); text-shadow: 0 0 16px rgba(255,212,121,0.45); }
     .letters { display: grid; gap: 12px; }
-    .letter { border-radius: 18px; padding: 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); }
-    .letter-body { display: none; margin-top: 12px; font-family: 'Great Vibes', cursive; font-size: 30px; color: var(--gold); }
-    .letter-body.open { display: block; }
-    .ending-arena { position: relative; min-height: 210px; border-radius: 22px; border: 1px dashed var(--border); display: flex; gap: 16px; align-items: center; justify-content: center; margin-top: 14px; overflow: hidden; }
+    .letter { border-radius: 20px; padding: 16px; background: rgba(255,30,86,0.09); border: 1px solid var(--border); }
+    .letter-body { max-height: 0; overflow: hidden; opacity: 0; transition: all 0.45s ease; font-family: 'Great Vibes', cursive; font-size: 34px; color: var(--gold); }
+    .letter-body.open { max-height: 180px; opacity: 1; margin-top: 12px; }
+    .ending-arena { position: relative; min-height: 220px; border-radius: 24px; border: 1px dashed rgba(255,212,121,0.45); display: flex; gap: 16px; align-items: center; justify-content: center; margin-top: 14px; overflow: hidden; }
   </style>
 </head>
 <body>
@@ -187,7 +230,7 @@
   <!-- Sad Gate -->
   <div class="gate" id="gate">
     <div class="gate-card">
-      <div style="font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:#7e8599;margin-bottom:8px;">In the dark...</div>
+      <div style="font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:#82899e;margin-bottom:8px;">In the dark...</div>
       <div class="gate-q">Do you love me?</div>
       <p class="gate-sub">Tap Yes to bring back the lights, Manisha Jana.</p>
       <div class="gate-arena" id="gateArena">
@@ -207,7 +250,6 @@
       </div>
     </header>
 
-    <!-- Page 1 -->
     <section class="page active" id="page-0">
       <div class="glass-card" style="text-align:center;">
         <div class="kicker">23 December · Since 23 March 2026</div>
@@ -217,7 +259,6 @@
       </div>
     </section>
 
-    <!-- Page 2 -->
     <section class="page" id="page-1">
       <div class="glass-card" style="text-align:center;">
         <div class="kicker">Page 2 · Our Story</div>
@@ -226,7 +267,6 @@
       </div>
     </section>
 
-    <!-- Page 3: Exact 3D Coverflow Gallery -->
     <section class="page" id="page-2">
       <div class="section-head">
         <div class="kicker">Page 3 · 3D Memory Reel</div>
@@ -241,7 +281,6 @@
       </div>
     </section>
 
-    <!-- Page 4: Exact 9-Month Constellation -->
     <section class="page" id="page-3">
       <div class="section-head">
         <div class="kicker">Page 4 · Written in the Stars</div>
@@ -249,12 +288,11 @@
         <p class="sub">Tap each glowing star to read the memory and view that month's photo.</p>
       </div>
       <div class="constellation-box" id="constellationBox">
-        <svg id="constellationSvg" viewBox="0 0 1000 430" preserveAspectRatio="none"></svg>
+        <svg id="constellationSvg" viewBox="0 0 1000 440" preserveAspectRatio="none"></svg>
       </div>
       <div class="memory-drawer" id="memoryDrawer"></div>
     </section>
 
-    <!-- Page 5 -->
     <section class="page" id="page-4">
       <div class="glass-card">
         <div class="section-head"><div class="kicker">Page 5 · Letters</div><h1 class="script-title">Open When</h1></div>
@@ -262,7 +300,6 @@
       </div>
     </section>
 
-    <!-- Page 6 -->
     <section class="page" id="page-5">
       <div class="glass-card" style="text-align:center;">
         <div class="kicker">Page 6 · Forever</div>
@@ -271,7 +308,7 @@
           <button type="button" class="primary" onclick="celebrate()">Yes, Always ♥</button>
           <button type="button" class="no-dodge" id="noEndBtn">No</button>
         </div>
-        <p id="endMsg" class="script-title" style="font-size:40px;margin-top:14px;"></p>
+        <p id="endMsg" class="script-title" style="font-size:44px;margin-top:16px;"></p>
       </div>
     </section>
 
@@ -312,7 +349,6 @@
       { title: "Open on 23 December", body: "Nine months down, forever to go." }
     ];
 
-    // Runaway NO
     function bindNo(btn, arena) {
       const move = (e) => {
         if (e) e.preventDefault();
@@ -326,29 +362,40 @@
     bindNo(document.getElementById("noGateBtn"), document.getElementById("gateArena"));
     bindNo(document.getElementById("noEndBtn"), document.getElementById("endArena"));
 
-    // Canvas stars/rain/hearts
     const canvas = document.getElementById("fxCanvas"), ctx = canvas.getContext("2d");
-    let W, H, unlocked = false, stars = [], hearts = [];
+    let W, H, unlocked = false, stars = [], drops = [], hearts = [], bursts = [];
     function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
     resize(); addEventListener("resize", resize);
-    for (let i = 0; i < 90; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + 0.5, a: Math.random() });
-    for (let i = 0; i < 45; i++) hearts.push({ x: Math.random() * W, y: H + Math.random() * H, s: 0.7 + Math.random() * 1.2, vy: 1 + Math.random() * 2 });
+    for (let i = 0; i < 110; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.9 + 0.4, a: Math.random() });
+    for (let i = 0; i < 70; i++) drops.push({ x: Math.random() * W, y: Math.random() * H, len: 12 + Math.random() * 18, v: 4.5 + Math.random() * 5 });
+    for (let i = 0; i < 55; i++) hearts.push({ x: Math.random() * W, y: H + Math.random() * H, s: 0.7 + Math.random() * 1.35, vy: 1.2 + Math.random() * 2.4 });
 
-    function drawHeart(x, y, s, a) {
-      ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = a; ctx.fillStyle = "#ff1e56";
+    function drawHeart(x, y, s, a, c = "#ff1e56") {
+      ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = a; ctx.fillStyle = c;
       ctx.beginPath(); ctx.moveTo(0, 6); ctx.bezierCurveTo(-12, -5, -22, 7, 0, 22); ctx.bezierCurveTo(22, 7, 12, -5, 0, 6); ctx.fill(); ctx.restore();
     }
     (function anim() {
       ctx.clearRect(0, 0, W, H);
       for (const s of stars) {
-        s.a += 0.015; ctx.globalAlpha = 0.35 + Math.sin(s.a) * 0.35; ctx.fillStyle = "#fff";
+        s.a += 0.018; ctx.globalAlpha = 0.35 + Math.sin(s.a) * 0.35; ctx.fillStyle = "#fff";
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
       }
-      if (unlocked) {
-        for (const h of hearts) {
-          h.y -= h.vy; if (h.y < -30) { h.y = H + 30; h.x = Math.random() * W; }
-          drawHeart(h.x, h.y, h.s, 0.55);
+      if (!unlocked) {
+        ctx.strokeStyle = "rgba(140, 150, 178, 0.24)"; ctx.lineWidth = 1.2;
+        for (const d of drops) {
+          d.y += d.v; d.x -= 0.7; if (d.y > H) { d.y = -20; d.x = Math.random() * W; }
+          ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 2, d.y + d.len); ctx.stroke();
         }
+      } else {
+        for (const h of hearts) {
+          h.y -= h.vy; if (h.y < -35) { h.y = H + 35; h.x = Math.random() * W; }
+          drawHeart(h.x, h.y, h.s, 0.65);
+        }
+      }
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i]; b.x += b.vx; b.y += b.vy; b.vy += 0.14; b.life -= 0.016;
+        if (b.life <= 0) { bursts.splice(i, 1); continue; }
+        drawHeart(b.x, b.y, 0.95, b.life, b.c);
       }
       ctx.globalAlpha = 1; requestAnimationFrame(anim);
     })();
@@ -356,11 +403,14 @@
     function unlockWorld() {
       const surge = document.getElementById("heartSurge");
       surge.classList.add("active");
-      setTimeout(() => { unlocked = true; document.body.classList.add("unlocked"); document.getElementById("gate").classList.add("hidden"); }, 420);
-      setTimeout(() => surge.classList.remove("active"), 1300);
+      for (let i = 0; i < 65; i++) {
+        const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 6;
+        bursts.push({ x: W * 0.5, y: H * 0.85, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, life: 1.2, c: i % 2 ? "#ffd479" : "#ff1e56" });
+      }
+      setTimeout(() => { unlocked = true; document.body.classList.add("unlocked"); document.getElementById("gate").classList.add("hidden"); }, 440);
+      setTimeout(() => surge.classList.remove("active"), 1350);
     }
 
-    // Navigation
     const pages = document.querySelectorAll(".page"), dockDots = document.getElementById("dockDots");
     let currentPage = 0;
     pages.forEach((_, i) => { const d = document.createElement("button"); d.className = "dock-dot" + (i ? "" : " active"); d.onclick = () => goPage(i); dockDots.appendChild(d); });
@@ -372,7 +422,6 @@
       document.getElementById("nextBtn").disabled = currentPage === pages.length - 1;
     }
 
-    // Counter
     const start = new Date("2026-03-23T00:00:00");
     function renderCounter() {
       const diff = Math.max(0, new Date() - start);
@@ -381,7 +430,6 @@
     }
     renderCounter();
 
-    // Page 3 Coverflow
     const moods = ["All", "Dates", "Candid", "Night Walks"];
     let activeMood = "All", cfIndex = 0;
     const filtersEl = document.getElementById("moodFilters");
@@ -398,14 +446,21 @@
       const list = filteredPhotos(), stage = document.getElementById("cfStage");
       stage.innerHTML = "";
       list.forEach((item, idx) => {
-        const offset = idx - cfIndex;
-        const abs = Math.abs(offset);
+        const offset = idx - cfIndex, abs = Math.abs(offset);
         if (abs > 3) return;
         const el = document.createElement("div");
-        el.className = "cf-card";
+        el.className = "cf-card" + (offset === 0 ? " center" : "");
         el.style.zIndex = 20 - abs;
-        el.style.opacity = offset === 0 ? 1 : Math.max(0.28, 0.85 - abs * 0.22);
-        el.style.transform = `translateX(${offset * 155}px) scale(${offset === 0 ? 1.08 : 0.82 - abs * 0.06}) rotateY(${offset * -18}deg)`;
+        el.style.opacity = offset === 0 ? 1 : Math.max(0.28, 0.86 - abs * 0.22);
+        el.style.transform = `translateX(${offset * 158}px) scale(${offset === 0 ? 1.09 : 0.82 - abs * 0.06}) rotateY(${offset * -20}deg)`;
+        el.onmousemove = (e) => {
+          if (offset !== 0) return;
+          const r = el.getBoundingClientRect();
+          const rx = ((e.clientY - r.top) / r.height - 0.5) * -14;
+          const ry = ((e.clientX - r.left) / r.width - 0.5) * 14;
+          el.style.transform = `translateX(0) scale(1.11) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        };
+        el.onmouseleave = () => renderCoverflow();
         el.onclick = () => { cfIndex = idx; renderCoverflow(); };
         el.innerHTML = `<img src="${item.url}" alt="${item.title}" loading="lazy" /><div class="cf-meta"><div class="cf-badge">${item.mood}</div><div class="cf-title">${item.title}</div></div>`;
         stage.appendChild(el);
@@ -413,12 +468,11 @@
     }
     renderCoverflow();
 
-    // Page 4 Constellation
     const cBox = document.getElementById("constellationBox"), cSvg = document.getElementById("constellationSvg");
     function renderConstellation() {
       let pts = [];
       MONTHS.forEach((m, i) => {
-        const px = (m.x / 100) * 1000, py = (m.y / 100) * 430;
+        const px = (m.x / 100) * 1000, py = (m.y / 100) * 440;
         pts.push(`${px},${py}`);
         const btn = document.createElement("button");
         btn.className = "star-node" + (i === 0 ? " active" : "");
@@ -427,17 +481,19 @@
         btn.onclick = () => selectMonth(i);
         cBox.appendChild(btn);
       });
-      cSvg.innerHTML = `<polyline points="${pts.join(" ")}" fill="none" stroke="#ff79c6" stroke-width="3" stroke-dasharray="7 7" opacity="0.72" />`;
+      cSvg.innerHTML = `
+        <defs><linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ff2e93"/><stop offset="50%" stop-color="#ffd479"/><stop offset="100%" stop-color="#9d4edd"/></linearGradient></defs>
+        <polyline points="${pts.join(" ")}" fill="none" stroke="url(#lineGrad)" stroke-width="3.5" stroke-dasharray="8 8" opacity="0.88" />
+      `;
       selectMonth(0);
     }
     function selectMonth(i) {
       document.querySelectorAll(".star-node").forEach((n, idx) => n.classList.toggle("active", idx === i));
       const m = MONTHS[i];
-      document.getElementById("memoryDrawer").innerHTML = `<img src="${m.url}" alt="${m.title}" /><div><div class="kicker">${m.title}</div><p style="font-size:16px;color:#fff;">${m.note}</p></div>`;
+      document.getElementById("memoryDrawer").innerHTML = `<img src="${m.url}" alt="${m.title}" /><div><div class="kicker">${m.title}</div><p style="font-size:17px;color:#fff;">${m.note}</p></div>`;
     }
     renderConstellation();
 
-    // Page 5 Letters
     const lBox = document.getElementById("lettersBox");
     LETTERS.forEach((l, i) => {
       const div = document.createElement("div"); div.className = "letter";
@@ -446,7 +502,13 @@
     });
     function toggleL(i) { document.getElementById("lb-" + i).classList.toggle("open"); }
 
-    function celebrate() { document.getElementById("endMsg").textContent = "Forever yours, Manisha Jana — Bikash"; }
+    function celebrate() {
+      document.getElementById("endMsg").textContent = "Forever yours, Manisha Jana — Bikash";
+      for (let i = 0; i < 80; i++) {
+        const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 6.5;
+        bursts.push({ x: W * 0.5, y: H * 0.65, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, life: 1.2, c: i % 2 ? "#ffd479" : "#ff1e56" });
+      }
+    }
 
     let ctxAudio, isPlaying = false, mTimer;
     document.getElementById("musicBtn").onclick = function () {
@@ -456,10 +518,10 @@
         const play = () => {
           const o = ctxAudio.createOscillator(), g = ctxAudio.createGain();
           o.type = "sine"; o.frequency.value = notes[step++ % notes.length];
-          g.gain.setValueAtTime(0.03, ctxAudio.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ctxAudio.currentTime + 1.2);
-          o.connect(g).connect(ctxAudio.destination); o.start(); o.stop(ctxAudio.currentTime + 1.2);
+          g.gain.setValueAtTime(0.032, ctxAudio.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ctxAudio.currentTime + 1.25);
+          o.connect(g).connect(ctxAudio.destination); o.start(); o.stop(ctxAudio.currentTime + 1.25);
         };
-        play(); mTimer = setInterval(play, 1200); isPlaying = true; this.textContent = "♪ Music On";
+        play(); mTimer = setInterval(play, 1180); isPlaying = true; this.textContent = "♪ Music On";
       } else { clearInterval(mTimer); ctxAudio.close(); isPlaying = false; this.textContent = "♪ Music Off"; }
     };
   </script>
